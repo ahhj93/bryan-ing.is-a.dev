@@ -84,6 +84,8 @@ const normalizeFilterValue = function (value) {
 
 const filterFunc = function (selectedValue) {
 
+  let visibleIndex = 0;
+
   for (let i = 0; i < filterItems.length; i++) {
 
     if (selectedValue === "all" || selectedValue === "tous") {
@@ -94,9 +96,16 @@ const filterFunc = function (selectedValue) {
       filterItems[i].classList.remove("active");
     }
 
+    // stagger the entrance animation of visible projects
+    if (filterItems[i].classList.contains("active")) {
+      filterItems[i].style.setProperty("--i", visibleIndex++);
+    }
+
   }
 
 }
+
+filterFunc("all");
 
 // add event in all filter button items for large screen
 let lastClickedBtn = filterBtn[0];
@@ -140,6 +149,49 @@ for (let i = 0; i < formInputs.length; i++) {
 
 
 
+// scroll reveal variables
+const revealItems = document.querySelectorAll(".about-banner, .about-text p, .cv-btn, .timeline .title-wrapper, .timeline-item");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let revealObserver = null;
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+  revealObserver = new IntersectionObserver(function (entries) {
+
+    let delayIndex = 0;
+
+    for (let i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        // stagger items that appear at the same time
+        entries[i].target.style.setProperty("--reveal-delay", (delayIndex++ * 80) + "ms");
+        entries[i].target.classList.add("is-visible");
+        revealObserver.unobserve(entries[i].target);
+      }
+    }
+
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+
+  for (let i = 0; i < revealItems.length; i++) {
+    revealItems[i].classList.add("reveal");
+    revealObserver.observe(revealItems[i]);
+  }
+
+}
+
+// replay reveal animations when a page is shown again
+const resetReveal = function (page) {
+  if (!revealObserver) return;
+
+  const items = page.querySelectorAll(".reveal");
+
+  for (let i = 0; i < items.length; i++) {
+    items[i].classList.remove("is-visible");
+    revealObserver.observe(items[i]);
+  }
+}
+
+
+
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
@@ -153,6 +205,7 @@ for (let i = 0; i < navigationLinks.length; i++) {
         pages[i].classList.add("active");
         navigationLinks[i].classList.add("active");
         window.scrollTo(0, 0);
+        resetReveal(pages[i]);
       } else {
         pages[i].classList.remove("active");
         navigationLinks[i].classList.remove("active");

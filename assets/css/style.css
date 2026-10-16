@@ -1959,3 +1959,135 @@ textarea.form-input::-webkit-resizer { display: none; }
   .timeline-text { max-width: 700px; }
 
 }
+
+
+
+
+/*-----------------------------------*\
+  #ANIMATIONS
+\*-----------------------------------*/
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes growLine {
+  0% { width: 0; }
+  100% { width: 30px; }
+}
+
+@keyframes nudgeDown {
+  0% { transform: translateY(-2px); }
+  100% { transform: translateY(2px); }
+}
+
+/* sidebar entrance */
+
+.sidebar { animation: slideInLeft 0.6s ease backwards; }
+
+.avatar-box {
+  animation: popIn 0.6s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  transition: transform var(--transition-1);
+}
+
+.avatar-box:hover { transform: rotate(-4deg) scale(1.05); }
+
+.info-content .name { animation: fadeUp 0.5s 0.35s ease backwards; }
+
+.info-content .title { animation: fadeUp 0.5s 0.45s ease backwards; }
+
+.social-item .social-link {
+  display: inline-block;
+  transition: color var(--transition-1), transform var(--transition-1);
+}
+
+.social-item .social-link:hover { transform: translateY(-3px); }
+
+/* navbar underline */
+
+.navbar-link { position: relative; }
+
+.navbar-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width var(--transition-1);
+}
+
+.navbar-link:hover::after { width: 30%; }
+
+.navbar-link.active::after { width: 60%; }
+
+/* article title underline */
+
+article.active .article-title::after { animation: growLine 0.6s 0.2s ease backwards; }
+
+/* scroll reveal (class added by script.js) */
+
+.reveal { opacity: 0; }
+
+.reveal.is-visible { animation: fadeUp 0.6s ease var(--reveal-delay, 0s) both; }
+
+/* banner */
+
+.about-banner .banner-img { transition: transform 0.6s ease; }
+
+.about-banner:hover .banner-img { transform: scale(1.03); }
+
+/* timeline */
+
+.timeline-item::after { transition: transform var(--transition-1), box-shadow var(--transition-1); }
+
+.timeline-item:hover::after {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 4px var(--jet), 0 0 10px var(--orange-yellow-crayola);
+}
+
+.timeline-item-title { transition: color var(--transition-1); }
+
+.timeline-item:hover .timeline-item-title { color: var(--orange-yellow-crayola); }
+
+/* cv button */
+
+.cv-btn:hover ion-icon { animation: nudgeDown 0.4s ease-in-out infinite alternate; }
+
+/* projects: staggered entrance (--i set by script.js) */
+
+.project-item.active { animation: scaleUp 0.35s calc(var(--i, 0) * 70ms) ease both; }
+
+@keyframes scaleUp {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
