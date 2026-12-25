@@ -12,6 +12,44 @@
 
 
 /*-----------------------------------*\
+  #FONTS
+\*-----------------------------------*/
+
+/* Poppins, latin subset, self-hosted (SIL OFL 1.1, see assets/fonts/OFL.txt) */
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/poppins-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-600.woff2") format("woff2");
+}
+
+
+
+
+
+/*-----------------------------------*\
   #CUSTOM PROPERTY
 \*-----------------------------------*/
 
@@ -149,7 +187,7 @@ a { text-decoration: none; }
 
 li { list-style: none; }
 
-img, ion-icon, a, button, time, span { display: block; }
+img, .icon, a, button, time, span { display: block; }
 
 button {
   font: inherit;
@@ -165,6 +203,15 @@ input, textarea {
   background: none;
   font: inherit;
 }
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+symbol [stroke-width] { stroke-width: var(--ionicon-stroke-width, 32px); }
 
 ::selection {
   background: var(--orange-yellow-crayola);
@@ -232,7 +279,7 @@ article {
   z-index: -1;
 }
 
-.icon-box ion-icon { --ionicon-stroke-width: 35px; }
+.icon-box .icon { --ionicon-stroke-width: 35px; }
 
 article { display: none; }
 
@@ -750,7 +797,7 @@ main {
 .modal-close-btn:hover,
 .modal-close-btn:focus { opacity: 1; }
 
-.modal-close-btn ion-icon { --ionicon-stroke-width: 50px; }
+.modal-close-btn .icon { --ionicon-stroke-width: 50px; }
 
 .modal-avatar-box {
   background: var(--bg-gradient-onyx);
@@ -1060,7 +1107,7 @@ main {
   opacity: 1;
 }
 
-.project-item-icon-box ion-icon { --ionicon-stroke-width: 50px; }
+.project-item-icon-box .icon { --ionicon-stroke-width: 50px; }
 
 .project-img img {
   width: 100%;
@@ -1268,7 +1315,7 @@ textarea.form-input::-webkit-resizer { display: none; }
   transition: var(--transition-1);
 }
 
-.cv-btn ion-icon { font-size: 16px; }
+.cv-btn .icon { font-size: 16px; }
 
 .cv-btn:hover { background: var(--bg-gradient-yellow-1); }
 
@@ -1418,7 +1465,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     font-size: var(--fs-8);
   }
 
-  .info_more-btn ion-icon { display: none; }
+  .info_more-btn .icon { display: none; }
 
   .separator { margin: 32px 0; }
 
@@ -1599,7 +1646,7 @@ textarea.form-input::-webkit-resizer { display: none; }
     padding: 16px 20px;
   }
 
-  .cv-btn ion-icon { font-size: 18px; }
+  .cv-btn .icon { font-size: 18px; }
 
 }
 
@@ -2067,7 +2114,7 @@ article.active .article-title::after { animation: growLine 0.6s 0.2s ease backwa
 
 /* cv button */
 
-.cv-btn:hover ion-icon { animation: nudgeDown 0.4s ease-in-out infinite alternate; }
+.cv-btn:hover .icon { animation: nudgeDown 0.4s ease-in-out infinite alternate; }
 
 /* projects: staggered entrance (--i set by script.js) */
 
