@@ -49,8 +49,8 @@
           <p class="title">Engineering Student @ ENSEA</p>
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Afficher les contacts</span>
+        <button class="info_more-btn" aria-label="Show contacts" aria-expanded="false" data-sidebar-btn>
+          <span>Show contacts</span>
 
           <svg class="icon" aria-hidden="true"><use href="#chevron-down"></use></svg>
         </button>
@@ -112,13 +112,13 @@
         <ul class="social-list">
 
           <li class="social-item">
-            <a href="https://www.linkedin.com/in/bryan-sowanna-ing/" class="social-link">
+            <a href="https://www.linkedin.com/in/bryan-sowanna-ing/" class="social-link" aria-label="LinkedIn">
               <svg class="icon" aria-hidden="true"><use href="#logo-linkedin"></use></svg>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://github.com/Ahhj93/" class="social-link">
+            <a href="https://github.com/Ahhj93/" class="social-link" aria-label="GitHub">
               <svg class="icon" aria-hidden="true"><use href="#logo-github"></use></svg>
             </a>
           </li>
@@ -143,7 +143,7 @@
         - #NAVBAR
       -->
 
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Main">
 
         <ul class="navbar-list">
 
@@ -545,7 +545,7 @@
 
           <div class="filter-select-box">
 
-            <button class="filter-select" data-select>
+            <button class="filter-select" aria-expanded="false" data-select>
 
               <span class="select-value" data-selecct-value>Select category</span>
 

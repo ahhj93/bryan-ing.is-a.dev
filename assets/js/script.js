@@ -12,7 +12,16 @@ const sidebar = document.querySelector("[data-sidebar]");
 const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 
 // sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
+sidebarBtn.addEventListener("click", function () {
+  elementToggleFunc(sidebar);
+
+  const isOpen = sidebar.classList.contains("active");
+  const label = isOpen ? "Hide contacts" : "Show contacts";
+
+  this.setAttribute("aria-expanded", isOpen);
+  this.setAttribute("aria-label", label);
+  this.querySelector("span").innerText = label;
+});
 
 
 
@@ -22,7 +31,12 @@ const selectItems = document.querySelectorAll("[data-select-item]");
 const selectValue = document.querySelector("[data-selecct-value]");
 const filterBtn = document.querySelectorAll("[data-filter-btn]");
 
-select.addEventListener("click", function () { elementToggleFunc(this); });
+const toggleSelect = function () {
+  elementToggleFunc(select);
+  select.setAttribute("aria-expanded", select.classList.contains("active"));
+}
+
+select.addEventListener("click", toggleSelect);
 
 // add event in all select items
 for (let i = 0; i < selectItems.length; i++) {
@@ -30,7 +44,7 @@ for (let i = 0; i < selectItems.length; i++) {
 
     const selectedValue = normalizeFilterValue(this.dataset.filterValue || this.innerText);
     selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
+    toggleSelect();
     filterFunc(selectedValue);
 
   });
