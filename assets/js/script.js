@@ -150,21 +150,38 @@ const resetReveal = function (page) {
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
+// show one page and mark its nav link as current
+const showPage = function (name) {
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-        resetReveal(pages[i]);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
+  for (let i = 0; i < pages.length; i++) {
+    const isCurrent = pages[i].dataset.page === name;
+    pages[i].classList.toggle("active", isCurrent);
+    if (isCurrent) resetReveal(pages[i]);
+  }
+
+  for (let i = 0; i < navigationLinks.length; i++) {
+    const isCurrent = navigationLinks[i].hash === "#" + name;
+    navigationLinks[i].classList.toggle("active", isCurrent);
+
+    if (isCurrent) {
+      navigationLinks[i].setAttribute("aria-current", "page");
+    } else {
+      navigationLinks[i].removeAttribute("aria-current");
     }
+  }
 
-  });
+  window.scrollTo(0, 0);
 }
+
+// the page shown follows the URL (#about, #cv, #portfolio),
+// so each page can be shared and the back button works
+const showPageFromUrl = function () {
+  const name = window.location.hash.slice(1);
+  const exists = Array.from(pages).some(function (page) { return page.dataset.page === name; });
+
+  showPage(exists ? name : "about");
+}
+
+window.addEventListener("hashchange", showPageFromUrl);
+
+if (window.location.hash) showPageFromUrl();
