@@ -615,6 +615,52 @@ main {
 
 
 /**
+ * #callout and actions
+ */
+
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: hsla(210, 100%, 50%, 0.08);
+  border: 1px solid hsla(210, 100%, 50%, 0.35);
+  border-radius: 14px;
+}
+
+.callout .icon-box { flex-shrink: 0; }
+
+.callout-title {
+  color: var(--white-2);
+  font-size: var(--fs-4);
+  font-weight: var(--fw-500);
+  margin-bottom: 4px;
+}
+
+.callout-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+
+.about-actions {
+  display: grid;
+  gap: 15px;
+}
+
+@media (min-width: 580px) {
+  .callout {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .about-actions { grid-template-columns: 1fr 1fr; }
+}
+
+
+/**
  * #service 
  */
 
@@ -1496,7 +1542,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .about .article-title { margin-bottom: 20px; }
 
-  .about-text { margin-bottom: 40px; }
+  .about-text { margin-bottom: 25px; }
 
   /* service */
 
@@ -2114,7 +2160,7 @@ article.active .article-title::after { animation: growLine 0.6s 0.2s ease backwa
 
 /* cv button */
 
-.cv-btn:hover .icon { animation: nudgeDown 0.4s ease-in-out infinite alternate; }
+.cv-btn[download]:hover .icon { animation: nudgeDown 0.4s ease-in-out infinite alternate; }
 
 /* projects: staggered entrance (--i set by script.js) */
 
