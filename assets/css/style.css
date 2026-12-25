@@ -220,6 +220,11 @@ symbol [stroke-width] { stroke-width: var(--ionicon-stroke-width, 32px); }
 
 :focus { outline-color: var(--orange-yellow-crayola); }
 
+:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 3px;
+}
+
 html {
   font-family: var(--ff-poppins);
   background: var(--bg-gradient-left-right);
