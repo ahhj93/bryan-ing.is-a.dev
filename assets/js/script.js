@@ -104,7 +104,7 @@ for (let i = 0; i < filterBtn.length; i++) {
 
 
 // scroll reveal variables
-const revealItems = document.querySelectorAll(".about-banner, .about-text p, .cv-btn, .timeline .title-wrapper, .timeline-item");
+const revealItems = document.querySelectorAll(".about-banner, .callout, .about-text p, .cv-btn, .timeline .title-wrapper, .timeline-item");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let revealObserver = null;
 
