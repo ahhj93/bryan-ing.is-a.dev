@@ -364,6 +364,7 @@ main {
 
 /* Make the avatar image circular and cover the box */
 .avatar-box img {
+  height: auto;
   border-radius: 20px;
 }
 
