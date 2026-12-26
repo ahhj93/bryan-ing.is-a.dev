@@ -587,6 +587,12 @@ main {
 
 .about-text p { margin-bottom: 15px; }
 
+.about-text a {
+  display: inline;
+  color: var(--orange-yellow-crayola);
+  text-decoration: underline;
+}
+
 /* About banner: keep image proportional and not too tall relative to the about content */
 .about-banner {
   margin-bottom: 20px;
@@ -1190,6 +1196,128 @@ main {
   line-height: 1.5;
   margin-top: 6px;
 }
+
+
+
+
+
+/*-----------------------------------*\
+  #PHOTOS
+\*-----------------------------------*/
+
+.photo-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+.photo-img {
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.photo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-1);
+}
+
+.photo-item > a:hover img { transform: scale(1.04); }
+
+.photo-title,
+.photo-text,
+.photo-gear { margin-left: 10px; }
+
+.photo-title {
+  color: var(--white-2);
+  font-size: var(--fs-5);
+}
+
+.photo-text,
+.photo-copyright {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+}
+
+.photo-gear {
+  color: var(--light-gray-70);
+  font-size: 13px;
+  font-weight: var(--fw-300);
+  margin-top: 4px;
+}
+
+.photo-copyright { margin: 25px 0 5px 10px; }
+
+@media (min-width: 580px) {
+  .photo-list { grid-template-columns: 1fr 1fr; }
+}
+
+
+/**
+ * #photo viewer
+ */
+
+.viewer {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  background: none;
+  border: none;
+}
+
+.viewer::backdrop { background: hsla(0, 0%, 3%, 0.92); }
+
+.viewer img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 150px);
+  margin-inline: auto;
+  border-radius: 8px;
+}
+
+.viewer figcaption {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  text-align: center;
+  margin-top: 12px;
+}
+
+.viewer-details {
+  color: var(--light-gray-70);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.viewer-btn {
+  position: fixed;
+  padding: 12px;
+  background: var(--onyx);
+  color: var(--white-2);
+  font-size: 20px;
+  border: 1px solid var(--jet);
+  border-radius: 12px;
+  transition: color var(--transition-1);
+}
+
+.viewer-btn:hover { color: var(--orange-yellow-crayola); }
+
+.viewer-btn.close {
+  top: 12px;
+  right: 12px;
+}
+
+.viewer-btn.prev,
+.viewer-btn.next { bottom: 12px; }
+
+.viewer-btn.prev { left: 12px; }
+
+.viewer-btn.next { right: 12px; }
 
 
 

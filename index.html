@@ -196,6 +196,10 @@
             <a href="#portfolio" class="navbar-link" data-nav-link>Portfolio</a>
           </li>
 
+          <li class="navbar-item">
+            <a href="#photos" class="navbar-link" data-nav-link>Photos</a>
+          </li>
+
         </ul>
 
       </nav>
@@ -245,6 +249,9 @@
           </p>
           <p>
             Outside of my studies, I enjoy exploring the latest technological trends and working on personal projects that allow me to apply what I have learned.
+          </p>
+          <p>
+            I am also passionate about photography. You can see some of my pictures on the <a href="#photos">Photos</a> page.
           </p>
           <p> 
             On this website, you will find information about me and my projects.
@@ -720,6 +727,119 @@
 
       </article>
 
+
+
+
+      <!--
+        - #PHOTOS
+      -->
+
+      <article class="photos" data-page="photos">
+
+        <header>
+          <h2 class="h2 article-title">Photos</h2>
+        </header>
+
+        <section>
+
+          <ul class="photo-list">
+
+            <li class="photo-item">
+              <a href="./assets/images/photos/chateau-de-chantereine.webp" data-photo data-settings="44 mm · f/10 · 1/500 s · ISO 250">
+                <figure>
+                  <div class="photo-img">
+                    <img src="./assets/images/photos/chateau-de-chantereine-thumb.webp" alt="Château de Chantereine, a brick and stone building with a slate roof, behind a garden with young trees" loading="lazy" width="1000" height="667">
+                  </div>
+
+                  <figcaption>
+                    <span class="photo-title">Château de Chantereine</span>
+                    <span class="photo-text">Criel-sur-Mer · Taken as a volunteer for Wave ENSEA</span>
+                    <span class="photo-gear">Canon EOS R6 Mark II · Sigma 24-70mm f/2.8 Art</span>
+                  </figcaption>
+                </figure>
+              </a>
+            </li>
+
+            <li class="photo-item">
+              <a href="./assets/images/photos/carousel-by-the-sea.webp" data-photo data-settings="65 mm · f/13 · 1/640 s · ISO 500">
+                <figure>
+                  <div class="photo-img">
+                    <img src="./assets/images/photos/carousel-by-the-sea-thumb.webp" alt="Lit double-decker carousel in front of beach huts and a chalk cliff" loading="lazy" width="1000" height="667">
+                  </div>
+
+                  <figcaption>
+                    <span class="photo-title">Carousel by the sea</span>
+                    <span class="photo-text">Taken as a volunteer for Wave ENSEA</span>
+                    <span class="photo-gear">Canon EOS R6 Mark II · RF 24-240mm f/4-6.3 IS USM</span>
+                  </figcaption>
+                </figure>
+              </a>
+            </li>
+
+            <li class="photo-item">
+              <a href="./assets/images/photos/sacre-coeur.webp" data-photo data-settings="70 mm · f/2.8 · 1/60 s · ISO 125">
+                <figure>
+                  <div class="photo-img">
+                    <img src="./assets/images/photos/sacre-coeur-thumb.webp" alt="Visitors on the steps below the Sacré-Cœur basilica" loading="lazy" width="1000" height="667">
+                  </div>
+
+                  <figcaption>
+                    <span class="photo-title">Sacré-Cœur</span>
+                    <span class="photo-text">Paris</span>
+                    <span class="photo-gear">Canon EOS R6 Mark II · Sigma 24-70mm f/2.8 Art</span>
+                  </figcaption>
+                </figure>
+              </a>
+            </li>
+
+            <li class="photo-item">
+              <a href="./assets/images/photos/golden-horse.webp" data-photo data-settings="70 mm · f/2.8 · 1/200 s · ISO 320">
+                <figure>
+                  <div class="photo-img">
+                    <img src="./assets/images/photos/golden-horse-thumb.webp" alt="Golden horse on top of a green tent, in front of a cream building under a grey sky" loading="lazy" width="1000" height="667">
+                  </div>
+
+                  <figcaption>
+                    <span class="photo-title">Golden horse</span>
+                    <span class="photo-text">Paris</span>
+                    <span class="photo-gear">Canon EOS R6 Mark II · Sigma 24-70mm f/2.8 Art</span>
+                  </figcaption>
+                </figure>
+              </a>
+            </li>
+
+          </ul>
+
+          <p class="photo-copyright">© Bryan-Sowanna Ing</p>
+
+        </section>
+
+        <dialog class="viewer" aria-label="Photo viewer" data-viewer>
+
+          <figure>
+            <img src="./assets/images/photos/chateau-de-chantereine-thumb.webp" alt="" loading="lazy" width="2000" height="1333" data-viewer-img>
+            <figcaption aria-live="polite">
+              <p data-viewer-caption></p>
+              <p class="viewer-details" data-viewer-details></p>
+            </figcaption>
+          </figure>
+
+          <button class="viewer-btn close" aria-label="Close" data-viewer-close>
+            <svg class="icon" aria-hidden="true"><use href="#close-outline"></use></svg>
+          </button>
+
+          <button class="viewer-btn prev" aria-label="Previous photo" data-viewer-prev>
+            <svg class="icon" aria-hidden="true"><use href="#chevron-back"></use></svg>
+          </button>
+
+          <button class="viewer-btn next" aria-label="Next photo" data-viewer-next>
+            <svg class="icon" aria-hidden="true"><use href="#chevron-forward"></use></svg>
+          </button>
+
+        </dialog>
+
+      </article>
+
     </div>
 
   </main>
@@ -741,6 +861,9 @@
     <symbol id="rocket-outline" viewBox="0 0 512 512"><path d="M461.81 53.81a4.4 4.4 0 00-3.3-3.39c-54.38-13.3-180 34.09-248.13 102.17a294.9 294.9 0 00-33.09 39.08c-21-1.9-42-.3-59.88 7.5-50.49 22.2-65.18 80.18-69.28 105.07a9 9 0 009.8 10.4l81.07-8.9a180.29 180.29 0 001.1 18.3 18.15 18.15 0 005.3 11.09l31.39 31.39a18.15 18.15 0 0011.1 5.3 179.91 179.91 0 0018.19 1.1l-8.89 81a9 9 0 0010.39 9.79c24.9-4 83-18.69 105.07-69.17 7.8-17.9 9.4-38.79 7.6-59.69a293.91 293.91 0 0039.19-33.09c68.38-68 115.47-190.86 102.37-247.95zM298.66 213.67a42.7 42.7 0 1160.38 0 42.65 42.65 0 01-60.38 0z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/><path d="M109.64 352a45.06 45.06 0 00-26.35 12.84C65.67 382.52 64 448 64 448s65.52-1.67 83.15-19.31A44.73 44.73 0 00160 402.32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/></symbol>
     <symbol id="code-slash-outline" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M160 368L32 256l128-112M352 368l128-112-128-112M304 96l-96 320"/></symbol>
     <symbol id="eye-outline" viewBox="0 0 512 512"><path d="M255.66 112c-77.94 0-157.89 45.11-220.83 135.33a16 16 0 00-.27 17.77C82.92 340.8 161.8 400 255.66 400c92.84 0 173.34-59.38 221.79-135.25a16.14 16.14 0 000-17.47C428.89 172.28 347.8 112 255.66 112z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/><circle cx="256" cy="256" r="80" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/></symbol>
+    <symbol id="close-outline" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M368 368L144 144M368 144L144 368"/></symbol>
+    <symbol id="chevron-back" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M328 112L184 256l144 144"/></symbol>
+    <symbol id="chevron-forward" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M184 112l144 144-144 144"/></symbol>
   </svg>
 
   <!--
