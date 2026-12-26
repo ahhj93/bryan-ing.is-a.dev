@@ -104,7 +104,7 @@ for (let i = 0; i < filterBtn.length; i++) {
 
 
 // scroll reveal variables
-const revealItems = document.querySelectorAll(".about-banner, .callout, .about-text p, .cv-btn, .timeline .title-wrapper, .timeline-item");
+const revealItems = document.querySelectorAll(".about-banner, .callout, .about-text p, .cv-btn, .timeline .title-wrapper, .timeline-item, .photo-item");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let revealObserver = null;
 
@@ -143,6 +143,55 @@ const resetReveal = function (page) {
     revealObserver.observe(items[i]);
   }
 }
+
+
+
+// photo viewer variables
+const photoLinks = document.querySelectorAll("[data-photo]");
+const viewer = document.querySelector("[data-viewer]");
+const viewerImg = document.querySelector("[data-viewer-img]");
+const viewerCaption = document.querySelector("[data-viewer-caption]");
+const viewerDetails = document.querySelector("[data-viewer-details]");
+let currentPhoto = 0;
+
+// show a photo in the viewer, going back to the first one after the last
+const showPhoto = function (index) {
+  currentPhoto = (index + photoLinks.length) % photoLinks.length;
+
+  const link = photoLinks[currentPhoto];
+  const caption = Array.from(link.querySelectorAll(".photo-title, .photo-text"), function (span) { return span.textContent; });
+
+  viewerImg.src = link.href;
+  viewerImg.alt = link.querySelector("img").alt;
+  viewerCaption.textContent = caption.join(" · ");
+  viewerDetails.textContent = link.querySelector(".photo-gear").textContent + " · " + link.dataset.settings;
+}
+
+for (let i = 0; i < photoLinks.length; i++) {
+  photoLinks[i].addEventListener("click", function (event) {
+
+    // let the browser open the photo in a new tab or window when asked to
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    event.preventDefault();
+    showPhoto(i);
+    viewer.showModal();
+
+  });
+}
+
+document.querySelector("[data-viewer-prev]").addEventListener("click", function () { showPhoto(currentPhoto - 1); });
+document.querySelector("[data-viewer-next]").addEventListener("click", function () { showPhoto(currentPhoto + 1); });
+document.querySelector("[data-viewer-close]").addEventListener("click", function () { viewer.close(); });
+
+// close when clicking outside the photo, or when the page changes (back button)
+viewer.addEventListener("click", function (event) { if (event.target === viewer) viewer.close(); });
+window.addEventListener("hashchange", function () { viewer.close(); });
+
+viewer.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft") showPhoto(currentPhoto - 1);
+  if (event.key === "ArrowRight") showPhoto(currentPhoto + 1);
+});
 
 
 
